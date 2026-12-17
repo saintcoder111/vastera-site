@@ -1,6 +1,9 @@
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.getElementById('site-header');
+  var hero = document.getElementById('hero');
+  var stage = document.getElementById('stage');
   var wm = document.getElementById('wm');
   var space = document.getElementById('wm-space');
   var target = document.getElementById('brand-text');
@@ -30,7 +33,7 @@
     }
   }
 
-  if (!wm || !space || !target || !copy || !veil) return;
+  if (!header || !hero || !stage || !wm || !space || !target || !copy || !veil) return;
   root.classList.add('wm-fly');
 
   var g = {};
@@ -43,22 +46,38 @@
 
   function measure() {
     wm.style.transform = 'none';
+    hero.style.height = '';
+    stage.style.top = '';
+    var hdr = header.getBoundingClientRect().height;
     var w0 = wm.offsetWidth;
     var h0 = wm.offsetHeight;
-    var s = space.getBoundingClientRect();
+    var st = stage.getBoundingClientRect().top;
+    var rel = function (el) { return el.getBoundingClientRect().top - st; };
     var t = target.getBoundingClientRect();
-    var c = copy.getBoundingClientRect();
     var sT = t.width / w0;
+
+    g.h0 = h0;
     g.sT = sT;
+    g.dist = Math.max(260, window.innerHeight * 0.6);
+    g.pin = stage.offsetHeight <= window.innerHeight - hdr;
+
+    if (g.pin) {
+      stage.style.top = hdr + 'px';
+      hero.style.height = (stage.offsetHeight + g.dist) + 'px';
+      root.classList.add('wm-pin');
+    } else {
+      root.classList.remove('wm-pin');
+    }
+
     g.x0 = (window.innerWidth - w0) / 2;
-    g.y0 = s.top + window.scrollY;
+    g.y0 = hdr + rel(space);
     g.x1 = t.left;
     g.y1 = t.top + t.height / 2 - (h0 * sT) / 2;
-    g.dist = Math.max(220, window.innerHeight * 0.6);
-    var cy = c.top + window.scrollY + c.height / 2;
-    var yMid = cy - g.dist / 2 - (h0 * (1 + sT)) / 4;
+    g.vTop = hdr + rel(veil);
+    var cy = hdr + rel(copy) + copy.offsetHeight / 2;
+    var yMid = cy - (h0 * (1 + sT)) / 4;
     g.px = g.x1 + (g.x0 - g.x1) * 0.2;
-    g.py = Math.max(g.y0, 2 * yMid - 0.5 * (g.y0 + g.y1));
+    g.py = g.pin ? Math.max(g.y0, 2 * yMid - 0.5 * (g.y0 + g.y1)) : (g.y0 + g.y1) / 2;
     update();
   }
 
@@ -73,8 +92,8 @@
     var y = a * g.y0 + b * g.py + c * g.y1;
     var s = 1 + (g.sT - 1) * t;
     wm.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
-    root.classList.toggle('wm-under', p > 0.1 && p < 0.75);
-    veil.style.opacity = (1 - smooth((p - 0.55) / 0.25)).toFixed(3);
+    var bottom = y + g.h0 * s;
+    root.classList.toggle('wm-under', g.pin && bottom > g.vTop + 2);
     wm.classList.toggle('docked', p > 0.98);
   }
 

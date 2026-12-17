@@ -57,7 +57,9 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px 
 .nav a:hover{color:var(--white)}
 .nav a.btn{color:var(--navy)}
 
-.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px)}
+.hero{position:relative;padding:0}
+.stage{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px);background:var(--navy)}
+html.wm-pin .stage{position:sticky}
 .hero p{font-size:clamp(18px,2vw,22px);color:var(--muted-dark);max-width:34ch;margin:20px 0 32px}
 .wm-space{height:calc(var(--wm-size)*1.15);margin-bottom:clamp(16px,3vw,40px)}
 .wm{display:inline-block;font-size:var(--wm-size);line-height:1.15;white-space:nowrap;color:var(--white);text-decoration:none;margin-left:-.04em}
