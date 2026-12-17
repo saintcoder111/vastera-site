@@ -14,6 +14,36 @@
   if (reduce) return;
   root.classList.add('anim');
 
+  var revealTargets = document.querySelectorAll([
+    'main section:not(.hero) h2',
+    'main section:not(.hero) .lead',
+    '.card',
+    '.work',
+    '.step',
+    '.person',
+    '.contacts',
+    '#contact form',
+    '.botgrid > div:first-child'
+  ].join(','));
+  Array.prototype.forEach.call(revealTargets, function (el) {
+    el.classList.add('reveal');
+  });
+  var nativeScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (!nativeScroll && 'IntersectionObserver' in window) {
+    root.classList.add('rv');
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('seen');
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(revealTargets, function (el) {
+      ro.observe(el);
+    });
+  }
+
   if (chat) {
     Array.prototype.forEach.call(chat.children, function (el, i) {
       el.style.setProperty('--i', i);
