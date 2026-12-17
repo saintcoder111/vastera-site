@@ -1,0 +1,17 @@
+/* Интерактивный диалог бота. Подключается после style.css */
+html.anim .chat.live>*{opacity:1;transform:none;transition:none;transition-delay:0s}
+.chat.live{min-height:380px;justify-content:flex-start}
+button.chip{background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer;transition:transform .15s ease}
+button.chip:hover{background:rgba(91,184,245,.16);transform:translateY(-2px)}
+button.chip:active{transform:translateY(1px)}
+.msg.typing{display:flex;align-items:center;gap:5px;min-height:40px}
+.msg.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted-dark);animation:dot 1s ease-in-out infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}
+.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chat.live .msg-in{animation:msg-in .3s ease both}
+@media (prefers-reduced-motion:reduce){
+  .chat.live .msg-in,.msg.typing span{animation:none}
+  button.chip:hover{transform:none}
+}
