@@ -93,8 +93,10 @@
     var s = 1 + (g.sT - 1) * t;
     wm.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
     var bottom = y + g.h0 * s;
-    root.classList.toggle('wm-under', g.pin && bottom > g.vTop + 2);
-    wm.classList.toggle('docked', p > 0.98);
+    root.classList.toggle('wm-under', g.pin && p < 0.9 && bottom > g.vTop + 2);
+    var docked = p > 0.97;
+    wm.classList.toggle('docked', docked);
+    target.classList.toggle('shown', docked);
   }
 
   function onScroll() {

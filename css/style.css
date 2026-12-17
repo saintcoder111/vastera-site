@@ -63,10 +63,11 @@ html.wm-pin .stage{position:sticky}
 .hero p{font-size:clamp(18px,2vw,22px);color:var(--muted-dark);max-width:34ch;margin:20px 0 32px}
 .wm-space{height:calc(var(--wm-size)*1.15);margin-bottom:clamp(16px,3vw,40px)}
 .wm{display:inline-block;font-size:var(--wm-size);line-height:1.15;white-space:nowrap;color:var(--white);text-decoration:none;margin-left:-.04em}
-html.wm-fly .wm{position:fixed;left:0;top:0;transform-origin:0 0;z-index:40;will-change:transform;pointer-events:none;margin:0}
+html.wm-fly .wm{position:fixed;left:0;top:0;transform-origin:0 0;z-index:40;will-change:transform;pointer-events:none;margin:0;transition:opacity .35s ease}
 html.wm-fly.wm-under .wm{z-index:2}
-html.wm-fly .wm.docked{pointer-events:auto}
-html.wm-fly #brand-text{visibility:hidden}
+html.wm-fly .wm.docked{opacity:0}
+html.wm-fly #brand-text{opacity:0;transition:opacity .35s ease}
+html.wm-fly #brand-text.shown{opacity:1}
 
 .hero-copy{position:relative}
 .hero-copy .copy{position:relative;z-index:4}
