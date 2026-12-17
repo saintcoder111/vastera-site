@@ -38,6 +38,23 @@
 
   var g = {};
   var ticking = false;
+  var lastW = window.innerWidth;
+
+  function stableHeight() {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100vh';
+    probe.style.height = '100lvh';
+    document.body.appendChild(probe);
+    var h = probe.offsetHeight || window.innerHeight;
+    document.body.removeChild(probe);
+    return Math.max(h, window.innerHeight);
+  }
+
+  function onResize() {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    measure();
+  }
 
   function smooth(v) {
     v = Math.min(1, Math.max(0, v));
@@ -58,8 +75,9 @@
 
     g.h0 = h0;
     g.sT = sT;
-    g.dist = Math.max(260, window.innerHeight * 0.6);
-    g.pin = stage.offsetHeight <= window.innerHeight - hdr;
+    var vh = stableHeight();
+    g.dist = Math.max(260, vh * 0.6);
+    g.pin = stage.offsetHeight <= vh - hdr;
 
     if (g.pin) {
       stage.style.top = hdr + 'px';
@@ -107,7 +125,7 @@
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', measure);
+  window.addEventListener('resize', onResize);
   window.addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
