@@ -15,7 +15,7 @@
   --pad:clamp(20px,4vw,48px);
   --r-card:12px;
   --r-ctl:8px;
-  --wm-size:clamp(40px,11vw,150px);
+  --wm-size:clamp(48px,16vw,150px);
   --wide-spacing:.12em;
   --veil-blur:18px;
 }
@@ -58,7 +58,8 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px 
 .nav a.btn{color:var(--navy)}
 
 .hero{position:relative;padding:0}
-.stage{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px);background:var(--navy)}
+.stage{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px);background:var(--navy)}
+.stage>.wrap,.stage>.hero-copy{width:100%}
 html.wm-pin .stage{position:sticky}
 .hero p{font-size:clamp(18px,2vw,22px);color:var(--muted-dark);max-width:34ch;margin:20px 0 32px}
 .wm-space{height:calc(var(--wm-size)*1.15);margin-bottom:clamp(16px,3vw,40px)}
