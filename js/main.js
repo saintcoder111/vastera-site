@@ -63,9 +63,24 @@
 
   function measure() {
     wm.style.transform = 'none';
-    hero.style.height = '';
-    stage.style.top = '';
     var hdr = header.getBoundingClientRect().height;
+    var vh = stableHeight();
+    stage.style.minHeight = '';
+    var natural = stage.offsetHeight;
+    g.pin = natural <= vh - hdr;
+    g.dist = Math.max(260, vh * 0.6);
+
+    if (g.pin) {
+      stage.style.minHeight = (vh - hdr) + 'px';
+      stage.style.top = hdr + 'px';
+      hero.style.height = ((vh - hdr) + g.dist) + 'px';
+      root.classList.add('wm-pin');
+    } else {
+      stage.style.top = '';
+      hero.style.height = '';
+      root.classList.remove('wm-pin');
+    }
+
     var w0 = wm.offsetWidth;
     var h0 = wm.offsetHeight;
     var st = stage.getBoundingClientRect().top;
@@ -75,18 +90,6 @@
 
     g.h0 = h0;
     g.sT = sT;
-    var vh = stableHeight();
-    g.dist = Math.max(260, vh * 0.6);
-    g.pin = stage.offsetHeight <= vh - hdr;
-
-    if (g.pin) {
-      stage.style.top = hdr + 'px';
-      hero.style.height = (stage.offsetHeight + g.dist) + 'px';
-      root.classList.add('wm-pin');
-    } else {
-      root.classList.remove('wm-pin');
-    }
-
     g.x0 = (window.innerWidth - w0) / 2;
     g.y0 = hdr + rel(space);
     g.x1 = t.left;
@@ -101,13 +104,15 @@
 
   function update() {
     ticking = false;
-    var p = Math.min(1, Math.max(0, window.scrollY / g.dist));
+    var sy = window.scrollY;
+    var bounce = Math.min(0, sy);
+    var p = Math.min(1, Math.max(0, sy / g.dist));
     var t = smooth(p);
     var a = (1 - t) * (1 - t);
     var b = 2 * t * (1 - t);
     var c = t * t;
     var x = a * g.x0 + b * g.px + c * g.x1;
-    var y = a * g.y0 + b * g.py + c * g.y1;
+    var y = a * g.y0 + b * g.py + c * g.y1 - bounce;
     var s = 1 + (g.sT - 1) * t;
     wm.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
     var bottom = y + g.h0 * s;
