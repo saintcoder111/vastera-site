@@ -8,6 +8,7 @@
   --muted-light:#4A5C75;
   --line-dark:rgba(91,184,245,.28);
   --line-light:rgba(15,27,48,.16);
+  --veil-tint:rgba(15,27,48,.28);
   --font-text:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
   --font-head:"Inter Tight","Helvetica Neue",Arial,system-ui,sans-serif;
   --container:1200px;
@@ -16,6 +17,7 @@
   --r-ctl:8px;
   --wm-size:clamp(40px,11vw,150px);
   --wide-spacing:.12em;
+  --veil-blur:18px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -55,13 +57,19 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px 
 .nav a:hover{color:var(--white)}
 .nav a.btn{color:var(--navy)}
 
-.hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px)}
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px)}
 .hero p{font-size:clamp(18px,2vw,22px);color:var(--muted-dark);max-width:34ch;margin:20px 0 32px}
 .wm-space{height:calc(var(--wm-size)*1.15);margin-bottom:clamp(16px,3vw,40px)}
 .wm{display:inline-block;font-size:var(--wm-size);line-height:1.15;white-space:nowrap;color:var(--white);text-decoration:none;margin-left:-.04em}
-html.wm-fly .wm{position:fixed;left:0;top:0;transform-origin:0 0;z-index:20;will-change:transform;pointer-events:none;margin:0}
+html.wm-fly .wm{position:fixed;left:0;top:0;transform-origin:0 0;z-index:40;will-change:transform;pointer-events:none;margin:0}
+html.wm-fly.wm-under .wm{z-index:2}
 html.wm-fly .wm.docked{pointer-events:auto}
 html.wm-fly #brand-text{visibility:hidden}
+
+.hero-copy{position:relative}
+.hero-copy .copy{position:relative;z-index:4}
+.veil{display:none}
+html.wm-fly .veil{display:block;position:absolute;left:0;right:0;top:-20px;bottom:-28px;z-index:3;pointer-events:none;background:var(--veil-tint);-webkit-backdrop-filter:blur(var(--veil-blur));backdrop-filter:blur(var(--veil-blur));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
 
 .in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 h1.in{animation-delay:.15s}
