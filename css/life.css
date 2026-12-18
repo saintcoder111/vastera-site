@@ -3,6 +3,8 @@
 html.life .dark,html.life .stage{background:transparent}
 
 .work h3{margin-bottom:10px}
+.work.work-text,.work.work-text:nth-child(even){grid-template-columns:minmax(0,1fr)}
+.work.work-text p{max-width:72ch}
 
 .team-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:start}
 .roles{border-top:1px solid var(--line-light)}
