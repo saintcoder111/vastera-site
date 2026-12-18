@@ -1,0 +1,18 @@
+/* Фоновая анимация и новые блоки. Подключается после style.css */
+#life{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html.life .dark,html.life .stage{background:transparent}
+
+.shot.has-img{padding:0;border:1px solid var(--line-dark);background:var(--navy-raised)}
+.shot.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.work h3{margin-bottom:10px}
+
+.team-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:start}
+.roles{border-top:1px solid var(--line-light)}
+.roles .person{padding:24px 4px;border-bottom:1px solid var(--line-light);transition:background-color .25s ease}
+.roles .person h3{margin-bottom:8px}
+@media (hover:hover){.roles .person:hover{background:rgba(91,184,245,.14)}}
+
+.logo-img{display:block;width:min(240px,60vw);height:auto}
+@media (max-width:768px){
+  .team-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+}

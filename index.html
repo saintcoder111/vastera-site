@@ -9,14 +9,13 @@
 <meta name="description" content="IT-студия VASTERA делает сайты и Telegram-ботов для малого и среднего бизнеса.">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/life.css">
 </head>
 <body>
 
 <header id="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="VASTERA, на главную">
-      <!-- СТЕНД-ИН ЛОГОТИПА: клиент подставит SVG-знак «W» из assets/. Знак не перерисован. -->
-      <span class="logo-slot" role="img" aria-label="Место под знак W (SVG)"></span>
       <span class="brand-text wide" id="brand-text">VASTERA</span>
     </a>
     <nav class="nav" aria-label="Разделы">
@@ -79,19 +78,19 @@
 <section class="dark" id="works">
   <div class="wrap">
     <h2>Работы</h2>
-    <p class="lead muted">Здесь будут реальные проекты клиентов с результатом одной фразой.</p>
-    <!-- СТЕНД-ИНЫ: заменить скриншотами из assets/ и проверяемыми результатами -->
+    <p class="lead muted">Примеры из нашего портфолио. Демо-проекты подписаны.</p>
     <article class="work">
-      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта 1">Скриншот проекта 1</div>
-      <div><h3>Название проекта</h3><p class="muted">Результат появится после передачи кейса.</p></div>
+      <div class="shot has-img"><img src="https://raw.githubusercontent.com/saintcoder111/portfolio/1fc83c7301296f4e3ad4799b30543053e1faadc8/assets/nova-home.png" alt="Главная страница сайта студии ремонта Aviator" loading="lazy"></div>
+      <div><h3>Aviator, студия ремонта квартир</h3><p class="muted">Сайт московской студии. Слайдер с интерьерами, блоки услуг и этапов, форма заявки с проверкой телефона. Вёрстка вручную, макет проверен от 320 px.</p></div>
     </article>
     <article class="work">
-      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта 2">Скриншот проекта 2</div>
-      <div><h3>Название проекта</h3><p class="muted">Результат появится после передачи кейса.</p></div>
+      <!-- СТЕНД-ИН: сюда поставить скриншот из проекта клиента, положить файл в assets/ -->
+      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта будет заменён фото">Скриншот появится позже</div>
+      <div><h3>Корпоративный сайт торгового центра</h3><p class="muted">Навигация по этажам и арендаторам, расписание мероприятий, акции и контакты. Посетитель быстро находит нужное.</p></div>
     </article>
     <article class="work">
-      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта 3">Скриншот проекта 3</div>
-      <div><h3>Название проекта</h3><p class="muted">Результат появится после передачи кейса.</p></div>
+      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта будет заменён фото">Скриншот появится позже</div>
+      <div><h3>Онлайн-запись для студии, демо</h3><p class="muted">Клиент выбирает мастера, услугу и время, а сервер не даёт записать двоих на одно окно. В админке есть расписание, переносы и отмены.</p></div>
     </article>
   </div>
 </section>
@@ -130,13 +129,14 @@
 </section>
 
 <section class="light" id="team">
-  <div class="wrap">
-    <h2>Кто с вами работает</h2>
-    <p class="lead muted">Над проектом работает небольшая команда: дизайнер, разработчик и менеджер.</p>
-    <div class="team">
-      <div class="person"><div class="ph" role="img" aria-label="Стенд-ин фото">Фото</div><h3>Имя Фамилия</h3><p class="muted">Дизайнер</p></div>
-      <div class="person"><div class="ph" role="img" aria-label="Стенд-ин фото">Фото</div><h3>Имя Фамилия</h3><p class="muted">Разработчик</p></div>
-      <div class="person"><div class="ph" role="img" aria-label="Стенд-ин фото">Фото</div><h3>Имя Фамилия</h3><p class="muted">Менеджер проектов</p></div>
+  <div class="wrap team-grid">
+    <div>
+      <h2>Кто делает сайт</h2>
+      <p class="lead muted">Над проектом работает небольшая команда дизайнеров и разработчиков. Каждый отвечает за свою часть, и всё собирается в один сайт.</p>
+    </div>
+    <div class="roles">
+      <div class="person"><h3>Дизайнеры</h3><p class="muted">Продумывают структуру, рисуют экраны для телефона и компьютера и показывают макеты до начала разработки.</p></div>
+      <div class="person"><h3>Разработчики</h3><p class="muted">Верстают страницы, подключают формы и аналитику и проверяют сайт на разных устройствах.</p></div>
     </div>
   </div>
 </section>
@@ -163,17 +163,13 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top" aria-label="VASTERA, наверх">
-      <!-- СТЕНД-ИН ЛОГОТИПА: подставить SVG -->
-      <span class="logo-slot" role="img" aria-label="Место под знак W (SVG)"></span>
-      <span class="brand-text wide">VASTERA</span>
-    </a>
-    <span>Intelligent Technologies</span>
+    <a class="brand" href="#top" aria-label="VASTERA, наверх"><img class="logo-img" src="assets/logo.svg" alt="VASTERA Intelligent Technologies"></a>
     <a href="mailto:hello@vastera.example">hello@vastera.example</a>
-    <span>Фото: будут указаны после замены стенд-инов.</span>
+    <span>Скриншоты работ из портфолио автора.</span>
   </div>
 </footer>
 <script src="js/main.js"></script>
 <script src="js/chat.js"></script>
+<script src="js/life.js"></script>
 </body>
 </html>
