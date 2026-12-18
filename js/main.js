@@ -101,9 +101,8 @@
     g.dist = Math.max(260, vh * 0.6);
 
     if (g.pin) {
-      stage.style.minHeight = (vh - hdr) + 'px';
       stage.style.top = hdr + 'px';
-      hero.style.height = ((vh - hdr) + g.dist) + 'px';
+      hero.style.height = (natural + g.dist) + 'px';
       root.classList.add('wm-pin');
     } else {
       stage.style.top = '';
