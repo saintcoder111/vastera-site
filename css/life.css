@@ -1,7 +1,7 @@
 /* Новые блоки. Подключается после style.css */
 .stage{padding-bottom:clamp(32px,5vw,56px)}
 .wm-space{margin-bottom:clamp(56px,9vw,120px)}
-.brand-logo{display:block;height:36px;width:auto;max-width:60vw}
+.brand-logo{display:block;height:34px;width:auto}
 html.wm-fly #brand-logo{opacity:0;transition:opacity .15s ease}
 html.wm-fly #brand-logo.shown{opacity:1}
 .work h3{margin-bottom:10px}
@@ -20,7 +20,7 @@ html.wm-fly #brand-logo.shown{opacity:1}
 .roles .person h3{margin-bottom:8px}
 @media (hover:hover){.roles .person:hover{background:rgba(91,184,245,.14)}}
 
-.logo-img{display:block;height:44px;width:auto;max-width:60vw}
+.logo-img{display:block;height:44px;width:auto}
 .foot-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .foot-cols ul{list-style:none;margin:0;padding:0}
 .foot-cols li a,.foot-cols li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted-dark)}
