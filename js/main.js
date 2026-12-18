@@ -6,7 +6,7 @@
   var stage = document.getElementById('stage');
   var wm = document.getElementById('wm');
   var space = document.getElementById('wm-space');
-  var target = document.getElementById('brand-logo') || document.getElementById('brand-text');
+  var target = document.getElementById('brand-text');
   var copy = document.getElementById('hero-copy');
   var veil = document.getElementById('veil');
   var chat = document.getElementById('chat');
