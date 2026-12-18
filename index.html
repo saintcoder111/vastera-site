@@ -16,7 +16,7 @@
 <header id="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="VASTERA, на главную">
-      <span class="brand-text wide" id="brand-text">VASTERA</span>
+      <img class="logo-head" id="brand-logo" src="assets/logo.svg" alt="VASTERA" width="120" height="56">
     </a>
     <nav class="nav" aria-label="Разделы">
       <a class="hide-sm" href="#services">Услуги</a>
@@ -78,19 +78,31 @@
 <section class="dark" id="works">
   <div class="wrap">
     <h2>Работы</h2>
-    <p class="lead muted">Примеры из нашего портфолио. Демо-проекты подписаны.</p>
+    <p class="lead muted">Примеры из портфолио. Наведите на окно и прокрутите, чтобы увидеть страницу целиком.</p>
+
     <article class="work">
-      <div class="shot has-img"><img src="https://raw.githubusercontent.com/saintcoder111/portfolio/1fc83c7301296f4e3ad4799b30543053e1faadc8/assets/nova-home.png" alt="Главная страница сайта студии ремонта Aviator" loading="lazy"></div>
-      <div><h3>Aviator, студия ремонта квартир</h3><p class="muted">Сайт московской студии. Слайдер с интерьерами, блоки услуг и этапов, форма заявки с проверкой телефона. Вёрстка вручную, макет проверен от 320 px.</p></div>
+      <div class="shot has-img" tabindex="0" role="group" aria-label="Предпросмотр новой версии сайта Aviator: наведите и прокрутите">
+        <img src="https://raw.githubusercontent.com/saintcoder111/portfolio/main/assets/saintcoder111.github.io_aviator-v2_.png" alt="Главная страница сайта студии ремонта Aviator, новая версия" loading="lazy">
+      </div>
+      <div><h3>Aviator, новая версия</h3><p class="muted">Сайт студии ремонта квартир в Москве. Слайдер с интерьерами, услуги и этапы, форма заявки с проверкой телефона. Всё свёрстано вручную, макет проверен от 320 px.</p></div>
     </article>
+
     <article class="work">
-      <!-- СТЕНД-ИН: сюда поставить скриншот из проекта клиента, положить файл в assets/ -->
-      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта будет заменён фото">Скриншот появится позже</div>
-      <div><h3>Корпоративный сайт торгового центра</h3><p class="muted">Навигация по этажам и арендаторам, расписание мероприятий, акции и контакты. Посетитель быстро находит нужное.</p></div>
+      <div class="shot has-img" tabindex="0" role="group" aria-label="Предпросмотр первой версии сайта Aviator: наведите и прокрутите">
+        <img src="https://raw.githubusercontent.com/saintcoder111/portfolio/1fc83c7301296f4e3ad4799b30543053e1faadc8/assets/nova-home.png" alt="Главная страница первой версии сайта Aviator" loading="lazy">
+      </div>
+      <div><h3>Aviator, первая версия</h3><p class="muted">Тот же проект до переделки. По двум версиям видно, как менялись блоки и подача, когда студия обновила сайт.</p></div>
     </article>
+
     <article class="work">
-      <div class="shot" role="img" aria-label="Стенд-ин скриншота проекта будет заменён фото">Скриншот появится позже</div>
-      <div><h3>Онлайн-запись для студии, демо</h3><p class="muted">Клиент выбирает мастера, услугу и время, а сервер не даёт записать двоих на одно окно. В админке есть расписание, переносы и отмены.</p></div>
+      <!-- СТЕНД-ИН: положить скриншот в assets/ и заменить блок -->
+      <div class="shot" role="img" aria-label="Скриншот проекта будет добавлен">Скриншот появится позже</div>
+      <div><h3>Корпоративный сайт торгового центра</h3><p class="muted">Этажи и арендаторы, расписание событий, акции и контакты. Посетитель находит нужное без звонка.</p></div>
+    </article>
+
+    <article class="work">
+      <div class="shot" role="img" aria-label="Скриншот проекта будет добавлен">Скриншот появится позже</div>
+      <div><h3>Онлайн-запись для студии, демо</h3><p class="muted">Клиент выбирает мастера, услугу и время. Сервер не даёт записать двоих на одно окно, а в админке видны расписание, переносы и отмены.</p></div>
     </article>
   </div>
 </section>
@@ -132,7 +144,7 @@
   <div class="wrap team-grid">
     <div>
       <h2>Кто делает сайт</h2>
-      <p class="lead muted">Над проектом работает небольшая команда дизайнеров и разработчиков. Каждый отвечает за свою часть, и всё собирается в один сайт.</p>
+      <p class="lead muted">Над проектом работает команда дизайнеров и разработчиков. Каждый отвечает за свою часть, и всё собирается в один сайт.</p>
     </div>
     <div class="roles">
       <div class="person"><h3>Дизайнеры</h3><p class="muted">Продумывают структуру, рисуют экраны для телефона и компьютера и показывают макеты до начала разработки.</p></div>
@@ -163,7 +175,7 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top" aria-label="VASTERA, наверх"><img class="logo-img" src="assets/logo.svg" alt="VASTERA Intelligent Technologies"></a>
+    <a class="brand foot-logo" href="#top" aria-label="VASTERA, наверх"><img class="logo-img" src="assets/logo.svg" alt="VASTERA Intelligent Technologies"></a>
     <a href="mailto:hello@vastera.example">hello@vastera.example</a>
     <span>Скриншоты работ из портфолио автора.</span>
   </div>
