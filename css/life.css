@@ -10,7 +10,7 @@ h3{font-size:18px;font-weight:600;line-height:1.25}
 .foot-title{font-size:15px}
 .stage{padding-bottom:clamp(32px,5vw,56px)}
 .wm-space{margin-bottom:clamp(56px,9vw,120px)}
-.wm{text-indent:.12em}
+.wm{text-indent:var(--wide-spacing)}
 .hero .copy{text-align:center}
 .hero h1,.hero p{margin-left:auto;margin-right:auto}
 .brand-logo{display:block;height:34px;width:auto}
