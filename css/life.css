@@ -45,12 +45,16 @@ html.wm-fly #brand-logo.shown{opacity:1}
 @media (prefers-reduced-motion:reduce){.contacts .contact-btn:hover,.contacts .contact-btn:active{transform:none}}
 
 .logo-img{display:block;height:44px;width:auto}
-.foot-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.foot-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
 .foot-cols ul{list-style:none;margin:0;padding:0}
-.foot-cols li a,.foot-cols li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted-dark)}
+.foot-cols li a,.foot-cols li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted-dark);overflow-wrap:anywhere}
 .foot-cols li a:hover{color:var(--white)}
 .foot-title{margin:0 0 8px;color:var(--white);font:600 15px/1.2 var(--font-head)}
 .foot-about{margin:16px 0 0;max-width:34ch}
+.foot-cta{margin-top:20px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line-dark);color:var(--muted-dark);font-size:14px}
+.foot-bottom a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted-dark);text-decoration:none}
+.foot-bottom a:hover{color:var(--white)}
 
 .shot.has-img{aspect-ratio:16/10;padding:0;border:1px solid var(--line-dark);background:var(--navy-raised);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;transition:aspect-ratio .35s ease,box-shadow .25s ease}
 .shot.has-img img{display:block;width:100%;height:auto}
@@ -58,5 +62,6 @@ html.wm-fly #brand-logo.shown{opacity:1}
 .shot.has-img:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 
 @media (hover:none){.shot.has-img{aspect-ratio:4/5}}
+@media (max-width:1024px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:768px){.team-grid,.extras,.foot-cols{grid-template-columns:minmax(0,1fr);gap:28px}.work.work-text,.work.work-text:nth-child(even){grid-template-columns:minmax(0,1fr);padding:24px 0}}
 @media (prefers-reduced-motion:reduce){.shot.has-img{transition:none}}
