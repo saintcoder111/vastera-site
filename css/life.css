@@ -44,9 +44,15 @@ html.wm-fly #brand-logo.shown{opacity:1}
 .contact-btn .cv{font-size:17px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.contacts .contact-btn:hover,.contacts .contact-btn:active{transform:none}}
 
+.formgrid .contacts,.formgrid form{padding:32px;border:1px solid var(--line-dark);border-radius:var(--r-card)}
+.formgrid input,.formgrid textarea{border:1px solid var(--line-dark);transition:border-color .15s ease}
+.formgrid input:hover,.formgrid textarea:hover{border-color:rgba(91,184,245,.55)}
+.formgrid input:focus-visible,.formgrid textarea:focus-visible{border-color:var(--sky)}
+
 .logo-img{display:block;height:44px;width:auto}
 .foot-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
-.foot-cols ul{list-style:none;margin:0;padding:0}
+.foot-cols ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-dark)}
+.foot-cols li{border-bottom:1px solid var(--line-dark)}
 .foot-cols li a,.foot-cols li span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted-dark);overflow-wrap:anywhere}
 .foot-cols li a:hover{color:var(--white)}
 .foot-title{margin:0 0 8px;color:var(--white);font:600 15px/1.2 var(--font-head)}
@@ -65,5 +71,5 @@ html.wm-fly #brand-logo.shown{opacity:1}
 
 @media (hover:none){.shot.has-img{aspect-ratio:4/5}}
 @media (max-width:1024px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:768px){.team-grid,.extras,.foot-cols{grid-template-columns:minmax(0,1fr);gap:28px}.work.work-text,.work.work-text:nth-child(even){grid-template-columns:minmax(0,1fr);padding:24px 0}}
-@media (prefers-reduced-motion:reduce){.shot.has-img{transition:none}}
+@media (max-width:768px){.team-grid,.extras,.foot-cols{grid-template-columns:minmax(0,1fr);gap:28px}.work.work-text,.work.work-text:nth-child(even){grid-template-columns:minmax(0,1fr);padding:24px 0}.formgrid .contacts,.formgrid form{padding:20px}}
+@media (prefers-reduced-motion:reduce){.shot.has-img{transition:none}.formgrid input,.formgrid textarea{transition:none}}
