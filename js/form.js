@@ -13,7 +13,7 @@
   'use strict';
 
   var TELEGRAM_TOKEN = '9297971602:AAHzQ6yn0MjnfrqkKdcB_0Mqk24nwkybnMk';
-  var TELEGRAM_CHAT_ID = ''; /* ← сюда ваш chat_id (см. worker/README.md, шаг 2) */
+  var TELEGRAM_CHAT_ID = '1738779308';
   var ENDPOINT = ''; /* ← опционально: URL воркера, напр. https://vastep-form.xxxx.workers.dev */
 
   var form = document.getElementById('lead-form');
