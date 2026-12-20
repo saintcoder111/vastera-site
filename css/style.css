@@ -119,6 +119,13 @@ form{display:flex;flex-direction:column;gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-size:16px}
 input,textarea{font:inherit;color:var(--white);background:var(--navy-raised);border:1px solid var(--line-dark);border-radius:var(--r-ctl);padding:12px 14px;min-height:48px;width:100%}
 textarea{min-height:120px;resize:vertical}
+.field-hint{font-size:13px;color:var(--muted-dark)}
+.field-err{font-size:13px;color:#FF9B9B}
+input.invalid,textarea.invalid{border-color:#FF9B9B}
+.form-status{margin:0;font-size:15px}
+.form-status.ok{color:var(--sky)}
+.form-status.err{color:#FF9B9B}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
 .contacts p{margin-bottom:12px}
 .contacts a{color:var(--sky)}
 

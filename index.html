@@ -225,12 +225,21 @@
         </li>
       </ul>
     </div>
-    <!-- Подключить обработчик заявок: сейчас форма открывает почтовый клиент -->
-    <form action="mailto:waynoway068@gmail.com" method="post" enctype="text/plain">
-      <label>Имя<input name="name" type="text" autocomplete="name" required></label>
-      <label>Телефон, e-mail или Telegram<input name="contact" type="text" autocomplete="off" required></label>
-      <label>Коротко о задаче<textarea name="task"></textarea></label>
+    <!-- Заявки уходят в Telegram через Cloudflare Worker (см. worker/README.md) -->
+    <form id="lead-form" novalidate>
+      <label>Имя
+        <input name="name" type="text" autocomplete="name" maxlength="50" required aria-describedby="hint-name err-name">
+        <span class="field-hint" id="hint-name">Только буквы</span>
+        <span class="field-err" id="err-name" role="alert" hidden></span>
+      </label>
+      <label>Телефон
+        <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" required aria-describedby="err-phone">
+        <span class="field-err" id="err-phone" role="alert" hidden></span>
+      </label>
+      <label>Коротко о задаче<textarea name="task" maxlength="1000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Компания<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn" type="submit">Отправить заявку</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -278,5 +287,6 @@
 <script src="js/main.js"></script>
 <script src="js/chat.js"></script>
 <script src="js/frame.js"></script>
+<script src="js/form.js"></script>
 </body>
 </html>
