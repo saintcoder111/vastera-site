@@ -1,9 +1,20 @@
-/* Заявки с сайта: валидация полей и отправка в Telegram через Cloudflare Worker.
-   Настройка: впишите адрес воркера в переменную ENDPOINT (см. worker/README.md). */
+/* Заявки с сайта: валидация полей и отправка в Telegram.
+ *
+ * Два способа доставки (приоритет — у воркера):
+ *  1) ENDPOINT — адрес Cloudflare Worker (см. worker/README.md). Рекомендуется:
+ *     токен бота хранится на сервере, а не в коде сайта.
+ *  2) Прямая отправка через Telegram API из браузера (без настроек).
+ *
+ * ВАЖНО: TELEGRAM_TOKEN виден посетителям в коде сайта. Используйте бота
+ * только для уведомлений о заявках и не переписывайте в нём с клиентами.
+ * При желании перевыпустите токен у @BotFather (/revoke) и подключите воркер.
+ */
 (function () {
   'use strict';
 
-  var ENDPOINT = ''; /* ← URL воркера, например https://vastep-form.xxxx.workers.dev */
+  var TELEGRAM_TOKEN = '9297971602:AAHzQ6yn0MjnfrqkKdcB_0Mqk24nwkybnMk';
+  var TELEGRAM_CHAT_ID = ''; /* ← сюда ваш chat_id (см. worker/README.md, шаг 2) */
+  var ENDPOINT = ''; /* ← опционально: URL воркера, напр. https://vastep-form.xxxx.workers.dev */
 
   var form = document.getElementById('lead-form');
   if (!form) return;
@@ -85,6 +96,41 @@
     statusEl.className = 'form-status' + (kind ? ' ' + kind : '');
   }
 
+  function messageText(data) {
+    return 'Заявка с сайта vastep.ru\n' +
+      'Имя: ' + data.name + '\n' +
+      'Телефон: ' + data.phone + '\n' +
+      'Задача: ' + (data.task || '—');
+  }
+
+  /* Вариант 1: воркер (токен на сервере) */
+  function sendViaWorker(data) {
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        return res.ok && j.ok;
+      });
+    });
+  }
+
+  /* Вариант 2: напрямую в Telegram API из браузера (form-urlencoded, без preflight) */
+  function sendViaTelegram(data) {
+    var body = new URLSearchParams();
+    body.set('chat_id', TELEGRAM_CHAT_ID);
+    body.set('text', messageText(data));
+    return fetch('https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/sendMessage', {
+      method: 'POST',
+      body: body
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        return res.ok && j.ok;
+      });
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
@@ -96,29 +142,22 @@
 
     if (hpInput && hpInput.value) return; /* honeypot: молча игнорируем ботов */
 
-    if (!ENDPOINT) {
-      setStatus('Приём заявок ещё не подключён: в js/form.js не задан адрес воркера.', 'err');
+    if (!ENDPOINT && !TELEGRAM_CHAT_ID) {
+      setStatus('Приём заявок ещё не подключён: не задан chat_id в js/form.js.', 'err');
       return;
     }
+
+    var payload = {
+      name: nameInput.value.trim(),
+      phone: phoneInput.value.trim(),
+      task: taskInput.value.trim().slice(0, 1000),
+      company: hpInput ? hpInput.value : ''
+    };
 
     submitBtn.disabled = true;
     setStatus('Отправляем…');
 
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: nameInput.value.trim(),
-        phone: phoneInput.value.trim(),
-        task: taskInput.value.trim().slice(0, 1000),
-        company: hpInput ? hpInput.value : ''
-      })
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          return res.ok && data.ok;
-        });
-      })
+    (ENDPOINT ? sendViaWorker(payload) : sendViaTelegram(payload))
       .then(function (ok) {
         if (ok) {
           form.reset();
