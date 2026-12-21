@@ -1,0 +1,9 @@
+# Cloudflare Worker (Workers Builds): собирается автоматически при мерже в main.
+# Код — worker/telegram-relay.js (приём заявок с сайта → Telegram).
+name = "vastera-site"
+main = "worker/telegram-relay.js"
+compatibility_date = "2026-12-20"
+
+# Не секрет — числовой id чата Telegram.
+[vars]
+TELEGRAM_CHAT_ID = "1738779308"
