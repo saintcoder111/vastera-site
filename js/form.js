@@ -10,7 +10,7 @@
   var ENDPOINT = 'https://vastera-site.sergiopetrosian.workers.dev';
   /* Капча Turnstile: включается вписанием Site Key (Cloudflare → Turnstile).
      Пока строка пуста — форма работает без капчи. */
-  var TURNSTILE_SITEKEY = '';
+  var TURNSTILE_SITEKEY = '0x4AAAAAAG7E7ZTNHjHWGDMw';
 
   var form = document.getElementById('lead-form');
   if (!form) return;
