@@ -88,6 +88,23 @@ export default {
     if (phone.replace(/\D/g, '').length !== 11) {
       return json({ ok: false, error: 'bad phone' }, 422, origin);
     }
+
+    /* Капча Turnstile: проверяем, если задан секрет TURNSTILE_SECRET (см. worker/README.md) */
+    if (env.TURNSTILE_SECRET) {
+      var captcha = String((data && data.turnstile) || '');
+      if (!captcha) {
+        return json({ ok: false, error: 'captcha required' }, 422, origin);
+      }
+      var vr = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: captcha, remoteip: ip })
+      });
+      var vj = await vr.json().catch(function () { return {}; });
+      if (!vj.success) {
+        return json({ ok: false, error: 'captcha failed' }, 422, origin);
+      }
+    }
     if (!env.TELEGRAM_TOKEN || !env.TELEGRAM_CHAT_ID) {
       return json({ ok: false, error: 'not configured' }, 500, origin);
     }

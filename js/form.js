@@ -8,6 +8,9 @@
   'use strict';
 
   var ENDPOINT = 'https://vastera-site.sergiopetrosian.workers.dev';
+  /* Капча Turnstile: включается вписанием Site Key (Cloudflare → Turnstile).
+     Пока строка пуста — форма работает без капчи. */
+  var TURNSTILE_SITEKEY = '';
 
   var form = document.getElementById('lead-form');
   if (!form) return;
@@ -18,6 +21,18 @@
   var hpInput = form.querySelector('[name="company"]');
   var submitBtn = form.querySelector('button[type="submit"]');
   var statusEl = form.querySelector('.form-status');
+
+  /* Рендерим капчу Turnstile только если задан ключ */
+  if (TURNSTILE_SITEKEY) {
+    var tsBox = document.createElement('div');
+    tsBox.className = 'cf-turnstile';
+    tsBox.setAttribute('data-sitekey', TURNSTILE_SITEKEY);
+    form.insertBefore(tsBox, submitBtn);
+    var tsScript = document.createElement('script');
+    tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    tsScript.async = true;
+    document.head.appendChild(tsScript);
+  }
 
   var NAME_RE = /^[\p{L}](?:[\p{L}\s\-]{0,48}[\p{L}])?$/u; /* только буквы, пробел и дефис */
   var LETTERS_RE = /[^\p{L}\s\-]/gu; /* всё, кроме букв, пробела и дефиса */
@@ -100,6 +115,12 @@
 
     if (hpInput && hpInput.value) return; /* honeypot: молча игнорируем ботов */
 
+    var captcha = (window.turnstile && window.turnstile.getResponse) ? window.turnstile.getResponse() : '';
+    if (TURNSTILE_SITEKEY && !captcha) {
+      setStatus('Подтвердите, что вы не робот — отметка ниже.', 'err');
+      return;
+    }
+
     submitBtn.disabled = true;
     setStatus('Отправляем…');
 
@@ -110,7 +131,8 @@
         name: nameInput.value.trim(),
         phone: phoneInput.value.trim(),
         task: taskInput.value.trim().slice(0, 1000),
-        company: hpInput ? hpInput.value : ''
+        company: hpInput ? hpInput.value : '',
+        turnstile: captcha
       })
     })
       .then(function (res) {
