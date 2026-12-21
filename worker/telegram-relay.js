@@ -26,11 +26,11 @@ function rateLimited(ip) {
 }
 
 function cors(origin) {
-  var allow = origin && ALLOWED_ORIGINS.indexOf(origin) !== -1 ? origin : '*';
   return {
-    'Access-Control-Allow-Origin': allow,
+    'Access-Control-Allow-Origin': origin || '*',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
+    'X-Content-Type-Options': 'nosniff',
     'Vary': 'Origin'
   };
 }
@@ -48,6 +48,11 @@ var NAME_RE = /^[\p{L}](?:[\p{L}\s\-]{0,48}[\p{L}])?$/u;
 export default {
   async fetch(request, env) {
     var origin = request.headers.get('Origin') || '';
+
+    /* Запросы с чужих сайтов (браузерные) — отклоняем: форма живёт только на vastep.ru */
+    if (origin && ALLOWED_ORIGINS.indexOf(origin) === -1) {
+      return json({ ok: false, error: 'forbidden' }, 403, '');
+    }
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: cors(origin) });
