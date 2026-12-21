@@ -126,6 +126,7 @@ input.invalid,textarea.invalid{border-color:#FF9B9B}
 .form-status.ok{color:var(--sky)}
 .form-status.err{color:#FF9B9B}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+.cf-turnstile{margin:4px 0}
 .contacts p{margin-bottom:12px}
 .contacts a{color:var(--sky)}
 
